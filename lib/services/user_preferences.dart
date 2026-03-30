@@ -1,0 +1,65 @@
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+class UserPreferences extends GetxService {
+  static UserPreferences get to => Get.find();
+  late SharedPreferences _prefs;
+  static const _kUse24h = 'use_24h';
+  static const _kFlipSound = 'flip_sound';
+  static const _kShowSeconds = 'show_seconds';
+  static const _kFocusEndSoundId = 'focus_end_sound_id';
+  static const _kFocusVibration = 'focus_vibration';
+  static const _kKeepScreenOn = 'keep_screen_on';
+  static const _kNotificationEnabled = 'notification_enabled';
+  static const _kShowQuote = 'show_quote';
+  static const _kCustomQuote = 'custom_quote';
+  static const _kLastFocusDuration = 'last_focus_duration';
+  static const _kChimeEnabled = 'chime_enabled';
+  static const _kChimeSoundId = 'chime_sound_id';
+  static const _kChimeStartHour = 'chime_start_hour';
+  static const _kChimeEndHour = 'chime_end_hour';
+  static const _kSoundSceneId = 'sound_scene_id';
+  static const _kSoundVolume = 'sound_volume';
+  static const _kSelectedDial = 'selected_dial';
+  static const _kSelectedWallpaper = 'selected_wallpaper';
+  Future<UserPreferences> init() async {
+    _prefs = await SharedPreferences.getInstance();
+    return this;
+  }
+  bool get use24h => _prefs.getBool(_kUse24h) ?? false;
+  set use24h(bool v) => _prefs.setBool(_kUse24h, v);
+  bool get flipSound => _prefs.getBool(_kFlipSound) ?? true;
+  set flipSound(bool v) => _prefs.setBool(_kFlipSound, v);
+  bool get showSeconds => _prefs.getBool(_kShowSeconds) ?? false;
+  set showSeconds(bool v) => _prefs.setBool(_kShowSeconds, v);
+  String get focusEndSoundId =>
+      _prefs.getString(_kFocusEndSoundId) ?? 'default';
+  set focusEndSoundId(String v) => _prefs.setString(_kFocusEndSoundId, v);
+  bool get focusVibration => _prefs.getBool(_kFocusVibration) ?? true;
+  set focusVibration(bool v) => _prefs.setBool(_kFocusVibration, v);
+  bool get keepScreenOn => _prefs.getBool(_kKeepScreenOn) ?? true;
+  set keepScreenOn(bool v) => _prefs.setBool(_kKeepScreenOn, v);
+  bool get notificationEnabled => _prefs.getBool(_kNotificationEnabled) ?? true;
+  set notificationEnabled(bool v) => _prefs.setBool(_kNotificationEnabled, v);
+  bool get showQuote => _prefs.getBool(_kShowQuote) ?? true;
+  set showQuote(bool v) => _prefs.setBool(_kShowQuote, v);
+  String get customQuote => _prefs.getString(_kCustomQuote) ?? '';
+  set customQuote(String v) => _prefs.setString(_kCustomQuote, v);
+  int get lastFocusDuration => _prefs.getInt(_kLastFocusDuration) ?? 25;
+  set lastFocusDuration(int v) => _prefs.setInt(_kLastFocusDuration, v);
+  bool get chimeEnabled => _prefs.getBool(_kChimeEnabled) ?? false;
+  set chimeEnabled(bool v) => _prefs.setBool(_kChimeEnabled, v);
+  int get chimeSoundId => _prefs.getInt(_kChimeSoundId) ?? 0;
+  set chimeSoundId(int v) => _prefs.setInt(_kChimeSoundId, v);
+  int get chimeStartHour => _prefs.getInt(_kChimeStartHour) ?? 8;
+  set chimeStartHour(int v) => _prefs.setInt(_kChimeStartHour, v);
+  int get chimeEndHour => _prefs.getInt(_kChimeEndHour) ?? 22;
+  set chimeEndHour(int v) => _prefs.setInt(_kChimeEndHour, v);
+  int get soundSceneId => _prefs.getInt(_kSoundSceneId) ?? -1;
+  set soundSceneId(int v) => _prefs.setInt(_kSoundSceneId, v);
+  double get soundVolume => _prefs.getDouble(_kSoundVolume) ?? 0.7;
+  set soundVolume(double v) => _prefs.setDouble(_kSoundVolume, v);
+  int get selectedDial => _prefs.getInt(_kSelectedDial) ?? 0;
+  set selectedDial(int v) => _prefs.setInt(_kSelectedDial, v);
+  String get selectedWallpaper => _prefs.getString(_kSelectedWallpaper) ?? '';
+  set selectedWallpaper(String v) => _prefs.setString(_kSelectedWallpaper, v);
+}
