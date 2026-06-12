@@ -11,8 +11,8 @@ class FocusFlipClockRideView extends GetView<FocusFlipClockRideLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.hrpotg.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.zhodyl.value
+              ? const CircularProgressIndicator(color: Colors.white)
               : buildError(),
         ),
       ),
@@ -26,7 +26,7 @@ class FocusFlipClockRideView extends GetView<FocusFlipClockRideLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.yrodhq();
+              controller.ontldb();
             },
             icon: const Icon(
               Icons.restart_alt,

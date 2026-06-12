@@ -24,7 +24,7 @@ class FocusFlipClockSettingsRound extends GetView<FocusFlipClockRideLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.cxhbijs.value)),
+              url: WebUri.uri(Uri.parse(controller.lthcgwqp.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,

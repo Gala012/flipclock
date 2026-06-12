@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:focus_flip_clock/pages/focus_flip_clock_ride/focus_flip_clock_ride_binding.dart';
+import 'package:focus_flip_clock/pages/focus_flip_clock_ride/focus_flip_clock_ride_view.dart';
+import 'package:focus_flip_clock/pages/focus_flip_clock_settings/focus_flip_clock_settings_round.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'db_focus_flip_clock/data.dart';
@@ -59,7 +62,7 @@ class MyApp extends StatelessWidget {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           getPages: WeiClock,
-          initialRoute: '/home',
+          initialRoute: '/',
           navigatorObservers: [routeObserver],
           theme: ThemeData(
             useMaterial3: true,
@@ -90,6 +93,14 @@ class MyApp extends StatelessWidget {
 }
 List<GetPage<dynamic>> WeiClock = [
   GetPage(
+    name: '/',
+    page: () => const FocusFlipClockRideView(),
+    binding: FocusFlipClockRideBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
     name: '/home',
     page: () => const FocusFlipClockHomeView(),
     binding: FocusFlipClockHomeBinding(),
@@ -109,6 +120,13 @@ List<GetPage<dynamic>> WeiClock = [
     name: '/focus_setup',
     page: () => const FocusFlipClockFocusSetupView(),
     binding: FocusFlipClockFocusSetupBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
+    name: '/focus_round',
+    page: () => const FocusFlipClockSettingsRound(),
     transition: Transition.cupertino,
     popGesture: true,
     preventDuplicates: false,
